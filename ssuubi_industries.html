@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Ssuubi Industries | Next-Gen Digital Ecosystems</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 20% 30%, #0a0f2e, #020617);
+            color: #ffffff;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+        /* Animated particles */
+        .particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            background: rgba(56, 189, 248, 0.3);
+            border-radius: 50%;
+            animation: floatParticle linear infinite;
+        }
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+        }
+        /* Glowing orbs */
+        body::before {
+            content: "";
+            position: fixed;
+            width: 700px; height: 700px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.25), transparent 70%);
+            top: -250px; left: -250px;
+            z-index: -1;
+            pointer-events: none;
+            animation: floatGlow 20s infinite alternate;
+        }
+        body::after {
+            content: "";
+            position: fixed;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.2), transparent 70%);
+            bottom: -200px; right: -200px;
+            z-index: -1;
+            pointer-events: none;
+            animation: floatGlow 18s infinite alternate-reverse;
+        }
+        @keyframes floatGlow {
+            0% { transform: translate(0,0) scale(1); opacity: 0.5; }
+            100% { transform: translate(30px,30px) scale(1.1); opacity: 0.9; }
+        }
+        /* Glass Navbar */
+        nav {
+            position: fixed;
+            top: 20px; left: 50%;
+            transform: translateX(-50%);
+            width: 88%; max-width: 1300px;
+            background: rgba(8, 12, 28, 0.7);
+            backdrop-filter: blur(16px);
+            border-radius: 80px;
+            padding: 10px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+        nav.scrolled { top: 12px; background: rgba(3, 8, 22, 0.9); border-color: rgba(56, 189, 248, 0.5); }
+        .logo-area { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .logo-area i { font-size: 28px; color: #3b82f6; filter: drop-shadow(0 0 8px #3b82f6); animation: pulseGlow 2s ease-in-out infinite; }
+        @keyframes pulseGlow { 0%,100% { filter: drop-shadow(0 0 6px #3b82f6); } 50% { filter: drop-shadow(0 0 14px #60a5fa); } }
+        nav h1 { font-size: 24px; font-weight: 800; background: linear-gradient(135deg, #fff, #60a5fa); background-clip: text; -webkit-background-clip: text; color: transparent; }
+        nav ul { list-style: none; display: flex; gap: 32px; }
+        nav ul li a { text-decoration: none; font-weight: 500; color: #cbd5e6; font-size: 15px; transition: 0.25s; position: relative; }
+        nav ul li a::after { content: ""; position: absolute; width: 0%; height: 2px; background: linear-gradient(90deg, #3b82f6, #22d3ee); left: 0; bottom: -6px; border-radius: 4px; transition: 0.3s; }
+        nav ul li a:hover::after, nav ul li a.active::after { width: 100%; }
+        nav ul li a:hover, nav ul li a.active { color: white; }
+        section { padding: 130px 40px 100px; max-width: 1300px; margin: 0 auto; }
+        /* Hero */
+        #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-top: 140px; }
+        .hero-chip { background: rgba(59,130,246,0.12); backdrop-filter: blur(8px); padding: 6px 20px; border-radius: 40px; font-size: 13px; font-weight: 500; border: 1px solid rgba(59,130,246,0.4); margin-bottom: 28px; display: inline-block; }
+        .hero-chip i { margin-right: 6px; color: #3b82f6; }
+        #hero h2 { font-size: 60px; font-weight: 800; line-height: 1.2; margin-bottom: 24px; background: linear-gradient(135deg, #ffffff, #93c5fd, #3b82f6); background-clip: text; -webkit-background-clip: text; color: transparent; max-width: 1000px; }
+        .hero-desc { font-size: 18px; color: #9ca3af; max-width: 880px; margin-bottom: 36px; line-height: 1.7; }
+        .hero-buttons { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+        .btn { padding: 14px 32px; border-radius: 50px; font-weight: 600; font-size: 15px; cursor: pointer; transition: all 0.3s cubic-bezier(0.2,0.9,0.4,1.1); border: none; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-primary { background: linear-gradient(95deg, #2563eb, #06b6d4); color: white; box-shadow: 0 8px 18px rgba(37,99,235,0.3); }
+        .btn-primary:hover { transform: translateY(-4px); box-shadow: 0 18px 28px rgba(37,99,235,0.5); background: linear-gradient(95deg, #3b82f6, #22d3ee); }
+        .btn-secondary { background: rgba(255,255,255,0.05); backdrop-filter: blur(6px); border: 1px solid rgba(59,130,246,0.5); color: #bfdbfe; }
+        .btn-secondary:hover { background: rgba(59,130,246,0.2); transform: translateY(-4px); border-color: #3b82f6; }
+        /* Stats */
+        .stats-section { background: linear-gradient(135deg, rgba(37,99,235,0.08), rgba(6,182,212,0.05)); border-radius: 48px; margin: 20px auto; padding: 60px 40px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 40px; text-align: center; }
+        .stat-number { font-size: 52px; font-weight: 800; background: linear-gradient(135deg, #fff, #60a5fa); background-clip: text; -webkit-background-clip: text; color: transparent; display: block; margin-bottom: 8px; }
+        .stat-label { font-size: 13px; color: #94a3b8; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 500; }
+        /* Section titles */
+        .section-title { text-align: center; font-size: 42px; font-weight: 800; margin-bottom: 16px; background: linear-gradient(120deg, #ffffff, #93c5fd); background-clip: text; -webkit-background-clip: text; color: transparent; }
+        .section-sub { text-align: center; color: #8ba0bc; font-size: 18px; max-width: 680px; margin: 0 auto 48px auto; }
+        /* Cards */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; margin-top: 20px; }
+        .card { background: rgba(10, 20, 45, 0.6); backdrop-filter: blur(12px); border-radius: 28px; padding: 32px 28px; border: 1px solid rgba(59,130,246,0.2); transition: all 0.35s ease; position: relative; overflow: hidden; }
+        .card::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, #3b82f6, #22d3ee); transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease; }
+        .card:hover::before { transform: scaleX(1); }
+        .card:hover { transform: translateY(-8px); background: rgba(20, 35, 60, 0.8); border-color: rgba(59,130,246,0.5); box-shadow: 0 25px 40px -12px rgba(0,0,0,0.5); }
+        .card-icon { font-size: 44px; color: #3b82f6; margin-bottom: 20px; }
+        .card h3 { font-size: 22px; font-weight: 700; margin-bottom: 12px; color: #f0f4ff; }
+        .card p { color: #9aa9c1; line-height: 1.6; font-size: 14px; }
+        /* Testimonials */
+        .testimonial-card { background: rgba(10, 20, 45, 0.5); backdrop-filter: blur(10px); border-radius: 28px; padding: 32px; border: 1px solid rgba(59,130,246,0.2); transition: 0.3s; }
+        .testimonial-card:hover { transform: translateY(-5px); border-color: #3b82f6; }
+        .testimonial-text { font-size: 15px; line-height: 1.7; color: #cbd5e6; margin-bottom: 20px; font-style: italic; }
+        .testimonial-author { display: flex; align-items: center; gap: 14px; }
+        .testimonial-author i { font-size: 40px; color: #3b82f6; }
+        .author-name { font-weight: 600; color: #ffffff; }
+        .author-title { font-size: 12px; color: #7890b0; }
+        /* Image cards */
+        .img-card { padding: 20px !important; text-align: center; }
+        .img-card img { width: 100%; border-radius: 20px; transition: transform 0.3s; }
+        .img-card:hover img { transform: scale(1.02); }
+        /* Contact section - without form, only contact info */
+        #contact { background: rgba(5, 12, 30, 0.7); backdrop-filter: blur(12px); border-radius: 48px; margin: 40px auto 20px; width: calc(100% - 80px); border: 1px solid rgba(59,130,246,0.25); box-shadow: 0 30px 45px -15px black; padding: 60px 40px; text-align: center; }
+        .contact-glass { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; margin-top: 40px; margin-bottom: 20px; }
+        .contact-item { background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(8px); padding: 18px 32px; border-radius: 60px; display: flex; align-items: center; gap: 14px; border: 1px solid rgba(59,130,246,0.3); transition: all 0.25s; cursor: pointer; }
+        .contact-item i { font-size: 28px; color: #3b82f6; }
+        .contact-item span, .contact-item a { color: #eef2ff; text-decoration: none; font-weight: 500; font-size: 16px; }
+        .contact-item:hover { background: rgba(59,130,246,0.15); transform: scale(1.02); border-color: #3b82f6; }
+        .toast-message { position: fixed; bottom: 30px; right: 30px; background: #2563eb; color: white; padding: 14px 28px; border-radius: 50px; font-weight: 600; z-index: 2000; animation: slideIn 0.3s ease; display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.3); backdrop-filter: blur(8px); }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+        footer { background: #020617cc; backdrop-filter: blur(4px); padding: 32px 24px; text-align: center; color: #6c7a9e; border-top: 1px solid rgba(59,130,246,0.2); margin-top: 40px; }
+        .social-links { margin-top: 20px; display: flex; justify-content: center; gap: 20px; }
+        .social-links a { color: #6c7a9e; font-size: 22px; transition: 0.3s; }
+        .social-links a:hover { color: #3b82f6; transform: translateY(-3px); }
+        .reveal { opacity: 0; transform: translateY(40px); transition: 0.7s cubic-bezier(0.2, 0.8, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .fade-up { animation: fadeUp 0.8s ease forwards; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 900px) {
+            nav { width: 94%; padding: 10px 20px; flex-direction: column; gap: 12px; border-radius: 40px; }
+            nav ul { gap: 20px; flex-wrap: wrap; justify-content: center; }
+            #hero h2 { font-size: 38px; }
+            .section-title { font-size: 32px; }
+            section { padding: 110px 24px 70px; }
+            .stats-grid { grid-template-columns: repeat(2,1fr); gap: 20px; }
+            .stats-section { padding: 40px 24px; }
+            .stat-number { font-size: 38px; }
+            #contact { width: calc(100% - 40px); padding: 40px 24px; }
+            .contact-glass { gap: 20px; flex-direction: column; align-items: center; }
+            .contact-item { padding: 14px 24px; width: fit-content; }
+        }
+        @media (max-width: 600px) {
+            .stats-grid { grid-template-columns: 1fr; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+<div id="toast" class="toast-message">✓ Copied!</div>
+
+<nav id="navbar">
+    <div class="logo-area" onclick="location.href='#hero'">
+        <i class="fas fa-microchip"></i>
+        <h1>Ssuubi Industries</h1>
+    </div>
+    <ul>
+        <li><a href="#hero" class="nav-link">Home</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#products" class="nav-link">Products</a></li>
+        <li><a href="#applications" class="nav-link">Applications</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+</nav>
+
+<section id="hero">
+    <div class="hero-chip fade-up"><i class="fas fa-bolt"></i> Built for Africa | Innovation First</div>
+    <h2 class="fade-up">Smart Digital Solutions for<br>Schools & Organizations</h2>
+    <p class="hero-desc fade-up">Ssuubi Industries builds next-generation technology that drives efficiency, accountability, and seamless communication. Creators of <strong style="color:#60a5fa;">Banco School App</strong>, biometric fingerprint systems, and <strong style="color:#60a5fa;">Shine Screening Web</strong> — delivering reliable mobile, web & desktop applications that work online & offline.</p>
+    <div class="hero-buttons fade-up">
+        <button class="btn btn-primary" onclick="scrollToSection('services')"><i class="fas fa-arrow-right"></i> Explore Solutions</button>
+        <button class="btn btn-secondary" onclick="scrollToSection('contact')"><i class="fas fa-comment-dots"></i> Get in Touch</button>
+    </div>
+</section>
+
+
+<section id="services" class="reveal">
+    <h2 class="section-title">Premium Services</h2>
+    <p class="section-sub">Tailored tech ecosystems that empower institutions, streamline operations & boost accountability</p>
+    <div class="grid">
+        <div class="card"><div class="card-icon"><i class="fas fa-school"></i></div><h3>School Management Systems</h3><p>Complete digital ecosystem for attendance, report cards, parent communication, and student life — online & offline ready.</p></div>
+        <div class="card"><div class="card-icon"><i class="fas fa-fingerprint"></i></div><h3>Biometric Attendance</h3><p>Fingerprint-based tracking with real-time SMS/email alerts, automated reports, and cloud sync.</p></div>
+        <div class="card"><div class="card-icon"><i class="fas fa-microchip"></i></div><h3>System Integration</h3><p>Connect fingerprint scanners, RFID devices with mobile/web apps — unified dashboards for total control.</p></div>
+        <div class="card"><div class="card-icon"><i class="fas fa-laptop-code"></i></div><h3>Custom Software Dev</h3><p>Tailor-made solutions for schools, NGOs, and enterprises, built with modern architecture & security.</p></div>
+    </div>
+</section>
+
+<section id="products" class="reveal">
+    <h2 class="section-title">Flagship Products</h2>
+    <p class="section-sub">Innovative platforms developed by Ssuubi Industries to transform daily operations</p>
+    <div class="grid">
+        <div class="card"><div class="card-icon"><i class="fas fa-chalkboard-user"></i></div><h3>Banco School App</h3><p>All-in-one management: attendance, grading, fee tracking, instant alerts, and analytics for administrators & parents.</p></div>
+        <div class="card"><div class="card-icon"><i class="fas fa-hand-peace"></i></div><h3>Fingerprint Attendance System</h3><p>Biometric smart hardware + software: eliminates time theft, provides accurate logs, syncs with cloud dashboard.</p></div>
+        <div class="card"><div class="card-icon"><i class="fas fa-globe"></i></div><h3>Shine Screening Web</h3><p>Powerful web-based platform for digital health screening, record management, and advanced reporting dashboards.</p></div>
+    </div>
+    <div class="grid" style="margin-top: 28px;">
+        <div class="card img-card"><img src="./web5.png" alt="Banco School App Preview" style="width:100%; border-radius: 20px;"><p style="margin-top: 16px; color:#60a5fa;">Banco School App Dashboard</p></div>
+        <div class="card img-card"><img src="./web4.png" alt="Shine Screening Web Preview" style="width:100%; border-radius: 20px;"><p style="margin-top: 16px; color:#60a5fa;">Shine Health Screening Platform</p></div>
+    </div>
+</section>
+
+<section id="applications" class="reveal">
+    <h2 class="section-title">Multi-Platform Power</h2>
+    <p class="section-sub">Reliable software that works anywhere — online, offline, or in remote areas</p>
+    <div class="grid">
+        <div class="card"><div class="card-icon"><i class="fab fa-android"></i> <i class="fab fa-apple" style="margin-left: 8px;"></i></div><h3>Mobile Applications</h3><p>Native Android & iOS apps built for real-time communication, offline data capture, and role-based access.</p></div>
+        <div class="card"><div class="card-icon"><i class="fas fa-cloud-upload-alt"></i></div><h3>Web Applications</h3><p>Secure, scalable cloud-native web portals accessible anywhere with modern UI and enterprise-grade security.</p></div>
+        <div class="card"><div class="card-icon"><i class="fas fa-desktop"></i></div><h3>Desktop Applications</h3><p>Powerful Windows software with offline-first sync, rich reporting, and biometric hardware integration.</p></div>
+    </div>
+</section>
+
+<section class="reveal">
+    <h2 class="section-title">What Clients Say</h2>
+    <p class="section-sub">Trusted by institutions across Africa</p>
+    <div class="grid">
+        <div class="testimonial-card"><div class="testimonial-text"><i class="fas fa-quote-left" style="color:#3b82f6; margin-right:8px;"></i> Banco School App improved our school operations. We needed to make report cards automatically with modern design including student pictures. The app helped and stores all our student records securely.</div><div class="testimonial-author"><i class="fas fa-user-graduate"></i><div><div class="author-name">Mr. Mubiru Peter</div><div class="author-title">Headteacher, St. Peters Nursery & Primary School Seguku</div></div></div></div>
+        <div class="testimonial-card"><div class="testimonial-text"><i class="fas fa-quote-left" style="color:#3b82f6; margin-right:8px;"></i> I needed a platform to digitize our health records completely. Ssuubi Industries delivered a professional platform with different dashboards for nurses and admins to manage records while generating reports. Best developers I've worked with.</div><div class="testimonial-author"><i class="fas fa-user-md"></i><div><div class="author-name">Dr. Tusubira Evans</div><div class="author-title">Health Director, SHINE</div></div></div></div>
+        <div class="testimonial-card"><div class="testimonial-text"><i class="fas fa-quote-left" style="color:#3b82f6; margin-right:8px;"></i> Ssuubi created for us a very good app for our school. We use it every term for generating reports cards. It is very easy to use and fast</div><div class="testimonial-author"><i class="fas fa-user-graduate"></i><div><div class="author-name">Mr. Obadia Nsimbe</div><div class="author-title">Director, Nippon Nursery & Primary School Ndejje</div></div></div></div>
+    </div>
+</section>
+
+<!-- Contact Section - without form, only contact info -->
+<section id="contact" class="reveal">
+    <h2 class="section-title" style="font-size: 38px;">Let's Build Together</h2>
+    <p class="section-sub">Ready to digitize your institution? Reach out to our team — we respond within 24 hours.</p>
+    <div class="contact-glass">
+        <div class="contact-item" onclick="copyToClipboard('0707477946')">
+            <i class="fas fa-phone-alt"></i>
+            <span>+256 707 477946</span>
+        </div>
+        <div class="contact-item">
+            <i class="fab fa-instagram"></i>
+            <a href="https://instagram.com/ssuubi_industries" target="_blank">@ssuubi_industuries</a>
+        </div>
+        <div class="contact-item" onclick="copyToClipboard('johnsemugera@gmail.com')">
+            <i class="fas fa-envelope"></i>
+            <span>johnsemugera@gmail.com</span>
+        </div>
+    </div>
+    <div style="text-align: center; margin-top: 40px; font-size: 14px; opacity: 0.7;">
+        <i class="fas fa-map-marker-alt"></i> Kampala, Uganda — Empowering Institutions Across Africa
+    </div>
+</section>
+
+<footer>
+    <p>© <span id="year"></span> Ssuubi Industries — All rights reserved.</p>
+    <p style="margin-top: 6px; font-size: 13px;">⚡ Bringing Digital Solutions.</p>
+ 
+</footer>
+
+<script>
+    // Particles
+    function createParticles() {
+        const container = document.getElementById('particles');
+        for (let i = 0; i < 60; i++) {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            const size = Math.random() * 4 + 1.5;
+            p.style.width = size + 'px';
+            p.style.height = size + 'px';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.animationDuration = Math.random() * 12 + 10 + 's';
+            p.style.animationDelay = Math.random() * 8 + 's';
+            p.style.opacity = Math.random() * 0.4;
+            container.appendChild(p);
+        }
+    }
+    createParticles();
+    
+    function scrollToSection(id) {
+        const el = document.getElementById(id);
+        if (el) window.scrollTo({ top: el.offsetTop - 90, behavior: 'smooth' });
+    }
+    
+    function copyToClipboard(text) {
+        navigator.clipboard.writeText(text);
+        const toast = document.getElementById('toast');
+        toast.textContent = '✓ Copied: ' + text;
+        toast.style.display = 'block';
+        setTimeout(() => { toast.style.display = 'none'; }, 2500);
+    }
+    
+    // Counters
+    let countersStarted = false;
+    function animateCounter(el, target) {
+        let val = 0;
+        const step = target / 55;
+        const timer = setInterval(() => {
+            val += step;
+            if (val >= target) {
+                el.textContent = target >= 1000 ? (target/1000).toFixed(0)+'k+' : target + (target===98?'%':'+');
+                clearInterval(timer);
+            } else { el.textContent = Math.floor(val); }
+        }, 28);
+    }
+    function startCounters() {
+        if (countersStarted) return;
+        countersStarted = true;
+        document.querySelectorAll('.stat-number').forEach(el => { animateCounter(el, parseInt(el.dataset.target)); });
+    }
+    
+    // Active link & scroll animations
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const navbar = document.getElementById('navbar');
+    
+    function handleScroll() {
+        let current = '';
+        const scrollPos = window.scrollY + 150;
+        sections.forEach(sec => {
+            if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) current = sec.id;
+        });
+        navLinks.forEach(link => { link.classList.remove('active'); if (link.getAttribute('href') === '#'+current) link.classList.add('active'); });
+        
+        navbar.classList.toggle('scrolled', window.scrollY > 30);
+        
+        document.querySelectorAll('.reveal').forEach(el => { if (el.getBoundingClientRect().top < window.innerHeight - 100) el.classList.add('active'); });
+        
+        const statsSec = document.querySelector('.stats-section');
+        if (statsSec && statsSec.getBoundingClientRect().top < window.innerHeight - 80) startCounters();
+    }
+    
+    window.addEventListener('scroll', handleScroll);
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const id = link.getAttribute('href').substring(1);
+            const el = document.getElementById(id);
+            if (el) window.scrollTo({ top: el.offsetTop - 85, behavior: 'smooth' });
+        });
+    });
+    handleScroll();
+    document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
